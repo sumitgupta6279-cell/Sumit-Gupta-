@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIVerse - AI Tools Directory</title>
+  <meta name="description" content="Search and browse the best AI tools for writing, images, video, voice, coding and productivity.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <header class="nav">
+    <a href="#home" class="logo">✦ AIVerse</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <!-- Hero section with search -->
+  <section class="hero" id="home">
+    <p class="pill">18 hand-picked AI tools in 6 categories</p>
+    <h1>Find the right AI tool for the job</h1>
+    <p class="sub">Search by name or task, or pick a category below. Every tool links straight to its official website.</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search tools, e.g. video, voice, code" aria-label="Search AI tools">
+    </div>
+  </section>
+
+  <!-- Category filters (built by script.js) -->
+  <section class="wrap" id="categories">
+    <h2>Browse categories</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- Tool cards (built by script.js) -->
+  <section class="wrap" id="tools">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No tools match your search. Try a different word or choose "All".</p>
+  </section>
+
+  <footer id="about">
+    <p><strong>AIVerse</strong> is a simple, free directory of AI tools. Listings are examples, so check each website for current pricing and features.</p>
+    <p>© 2026 AIVerse</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* ---------- Colors and basics ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0c0a24;
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #ecebfa;
+  --muted: #a3a1c4;
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --gradient: linear-gradient(135deg, var(--purple), var(--blue));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 3px; }
+
+/* ---------- Navigation bar ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  padding: 12px 5%;
+  background: rgba(12, 10, 36, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-size: 1.35rem; font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.menu-btn {
+  background: none; color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 1.4rem; padding: 2px 12px; cursor: pointer;
+}
+.links { display: none; flex-direction: column; width: 100%; padding-top: 8px; }
+.links.open { display: flex; }
+.links a { padding: 12px 4px; color: var(--muted); }
+.links a:hover { color: #fff; }
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding: 72px 5% 56px;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.4), transparent 55%),
+    radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.35), transparent 55%);
+}
+.pill {
+  display: inline-block; padding: 6px 16px;
+  border: 1px solid var(--border); border-radius: 99px;
+  background: var(--card); color: var(--muted); font-size: 0.85rem;
+}
+.hero h1 {
+  max-width: 780px; margin: 22px auto 16px;
+  font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.1; letter-spacing: -0.02em;
+}
+.sub { max-width: 540px; margin: 0 auto 30px; color: var(--muted); }
+.search { max-width: 560px; margin: 0 auto; }
+.search input {
+  width: 100%; padding: 16px 22px;
+  border: 1px solid var(--border); border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1rem;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3); }
+
+/* ---------- Sections and category chips ---------- */
+.wrap { max-width: 1150px; margin: 0 auto; padding: 36px 5% 12px; }
+h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 9px 16px; border: 1px solid var(--border); border-radius: 99px;
+  background: var(--card); color: var(--text); font-size: 0.9rem; cursor: pointer;
+}
+.chip:hover { border-color: var(--purple); }
+.chip.active { background: var(--gradient); border-color: transparent; color: #fff; }
+
+/* ---------- Tool cards ---------- */
+.count { color: var(--muted); margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+.card {
+  display: flex; flex-direction: column; gap: 12px; padding: 22px;
+  border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: rgba(139, 92, 246, 0.7); box-shadow: 0 10px 36px rgba(99, 102, 241, 0.25); }
+.icon {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--gradient); font-size: 1.4rem;
+}
+.card h3 { font-size: 1.15rem; }
+.tag {
+  align-self: flex-start; padding: 3px 11px; border-radius: 99px;
+  background: rgba(139, 92, 246, 0.2); color: #d4c8ff; font-size: 0.78rem;
+}
+.card p { flex: 1; color: var(--muted); font-size: 0.93rem; }
+.btn { padding: 11px; border-radius: 10px; background: var(--gradient); text-align: center; font-weight: 600; }
+.btn:hover { filter: brightness(1.12); }
+.empty { padding: 50px 0; text-align: center; color: var(--muted); }
+
+footer {
+  margin-top: 40px; padding: 36px 5%; text-align: center;
+  border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+}
+footer p + p { margin-top: 6px; }
+
+/* ---------- Desktop and tablet: show links in a row, hide the menu button ---------- */
+@media (min-width: 768px) {
+  .menu-btn { display: none; }
+  .links { display: flex; flex-direction: row; width: auto; padding: 0; gap: 28px; }
+  .links a { padding: 0; }
+  .hero { padding: 110px 5% 80px; }
+}
